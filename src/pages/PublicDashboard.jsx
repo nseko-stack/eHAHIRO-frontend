@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../services/api';
-import PriceCard from '../components/PriceCard';
+import CropMarketPrices from '../components/CropMarketPrices';
 import WeatherWidget from '../components/WeatherWidget';
 import { RefreshCw, TrendingUp, LogIn, UserPlus, Smartphone, BarChart3, ShieldCheck } from 'lucide-react';
 
@@ -118,11 +118,7 @@ export default function PublicDashboard() {
             <p className="text-gray-400">Agricultural agents are collecting today's market data</p>
           </div>
         ) : (
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {prices.map((price) => (
-              <PriceCard key={price.id} price={price} />
-            ))}
-          </div>
+          <CropMarketPrices prices={prices} />
         )}
       </div>
 

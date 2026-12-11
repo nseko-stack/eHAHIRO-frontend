@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const apiUrl = import.meta.env.VITE_API_URL || 'https://ehahiro-backend-3.onrender.com';
+const apiUrl = import.meta.env.VITE_API_URL || 'https://ehahiro-backend-3.onrender.com' || 'http://localhost:5000';
 export const api = axios.create({
   baseURL: `${apiUrl}/api`,
 });
@@ -29,4 +29,4 @@ api.interceptors.response.use(
     }
     return Promise.reject(error);
   }
-);
+);

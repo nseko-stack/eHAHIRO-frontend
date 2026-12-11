@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../services/api';
 import { onPriceUpdate, onPriceAlert, offPriceUpdate, offPriceAlert } from '../services/socket';
 import { requestNotificationPermission, showPriceAlert } from '../services/notifications';
-import PriceCard from '../components/PriceCard';
+import CropMarketPrices from '../components/CropMarketPrices';
 import WeatherWidget from '../components/WeatherWidget';
 import { RefreshCw, TrendingUp } from 'lucide-react';
 
@@ -104,11 +104,7 @@ export default function Dashboard() {
           </p>
         </div>
       ) : (
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {prices.map((price) => (
-            <PriceCard key={price.id} price={price} />
-          ))}
-        </div>
+        <CropMarketPrices prices={prices} />
       )}
     </div>
   );
