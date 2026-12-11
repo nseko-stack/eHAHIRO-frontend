@@ -34,8 +34,8 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
-  const login = async (phone) => {
-    const { data } = await api.post('/auth/login', { phone });
+  const login = async (phone, password) => {
+    const { data } = await api.post('/auth/login', { phone, password });
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     api.defaults.headers.Authorization = `Bearer ${data.token}`;
@@ -46,7 +46,13 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (userData) => {
-    const { data } = await api.post('/auth/register', userData);
+    const { data } = await api.post('/auth/register', {
+      name: userData.name,
+      phone: userData.phone,
+      password: userData.password,
+      email: userData.email,
+      location: userData.location,
+    });
     localStorage.setItem('token', data.token);
     localStorage.setItem('user', JSON.stringify(data.user));
     api.defaults.headers.Authorization = `Bearer ${data.token}`;

@@ -34,7 +34,7 @@ export default function AdminDashboard() {
   const [showUserForm, setShowUserForm] = useState(false);
   const [cropFormData, setCropFormData] = useState({ name: '', description: '' });
   const [marketFormData, setMarketFormData] = useState({ name: '', location: '' });
-  const [userFormData, setUserFormData] = useState({ name: '', phone: '', email: '', role: 'farmer', location: '' });
+  const [userFormData, setUserFormData] = useState({ name: '', phone: '', password: '', email: '', role: 'farmer', location: '' });
   const [notificationFilters, setNotificationFilters] = useState({ type: '', userId: '' });
   const [priceSearchTerm, setPriceSearchTerm] = useState('');
 
@@ -238,14 +238,14 @@ export default function AdminDashboard() {
 
   const handleAddUser = async (e) => {
     e.preventDefault();
-    if (!userFormData.name || !userFormData.phone || !userFormData.role) {
-      alert('Name, phone and role are required');
+    if (!userFormData.name || !userFormData.phone || !userFormData.role || userFormData.password.length < 12) {
+      alert('Name, phone, role and a password of at least 12 characters are required');
       return;
     }
     try {
       const { data } = await api.post('/users', userFormData);
       setUsers([data.user, ...users]);
-      setUserFormData({ name: '', phone: '', email: '', role: 'farmer', location: '' });
+      setUserFormData({ name: '', phone: '', password: '', email: '', role: 'farmer', location: '' });
       setShowUserForm(false);
       alert('👤 User created successfully');
     } catch (error) {
@@ -263,9 +263,16 @@ export default function AdminDashboard() {
     const newRole = prompt('Enter new role (farmer/agent/admin/trader):', user.role);
     if (!newRole) return;
     const newLocation = prompt('Enter new location:', user.location || '');
+    const newPassword = prompt('Set a new password (leave blank to keep the current password):');
+    if (newPassword && newPassword.length < 12) {
+      alert('Password must be at least 12 characters');
+      return;
+    }
 
     try {
-      await api.put(`/users/${user.id}`, { name: newName, phone: newPhone, email: newEmail, role: newRole, location: newLocation });
+      const updates = { name: newName, phone: newPhone, email: newEmail, role: newRole, location: newLocation };
+      if (newPassword) updates.password = newPassword;
+      await api.put(`/users/${user.id}`, updates);
       // Refresh users
       fetchUsers();
       alert('👤 User updated successfully');
@@ -407,6 +414,15 @@ export default function AdminDashboard() {
                 value={userFormData.email}
                 onChange={(e) => setUserFormData({...userFormData, email: e.target.value})}
                 className="p-2 border rounded"
+              />
+              <input
+                type="password"
+                placeholder="Password (12+ characters)"
+                value={userFormData.password}
+                onChange={(e) => setUserFormData({...userFormData, password: e.target.value})}
+                className="p-2 border rounded"
+                minLength={12}
+                required
               />
               <select
                 value={userFormData.role}

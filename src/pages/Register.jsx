@@ -7,7 +7,8 @@ export default function Register() {
   const [formData, setFormData] = useState({
     name: '',
     phone: '+250',
-    role: 'farmer',
+    password: '',
+    email: '',
     location: ''
   });
   const [loading, setLoading] = useState(false);
@@ -32,6 +33,10 @@ export default function Register() {
       setError('Please enter a valid phone number');
       return;
     }
+    if (formData.password.length < 12) {
+      setError('Password must be at least 12 characters');
+      return;
+    }
 
     setLoading(true);
 
@@ -39,7 +44,8 @@ export default function Register() {
       await register({
         ...formData,
         name: cleanName,
-        phone: cleanPhone
+        phone: cleanPhone,
+        email: formData.email.trim(),
       });
       setSuccess('Account created successfully! Redirecting...');
       setTimeout(() => {
@@ -60,6 +66,7 @@ export default function Register() {
           <div className="mx-auto w-20 h-20 bg-gradient-to-br from-emerald-500 to-green-600 rounded-3xl flex items-center justify-center mb-5 shadow-lg">
             <UserPlus size={36} className="text-white" />
           </div>
+
           <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Join AgriPrice</h2>
           <p className="text-gray-600 text-sm">Create your account to track crop prices and receive instant SMS alerts</p>
         </div>
@@ -106,20 +113,28 @@ export default function Register() {
             <p className="mt-1 text-xs text-gray-500">Used for SMS price alerts and login</p>
           </div>
 
-          {/* Role */}
           <div>
-            <label className="block text-sm font-semibold text-gray-700 mb-2">Account Role</label>
-            <select
-              value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-              className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition-all font-medium text-base bg-white"
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <input
+              type="password"
+              value={formData.password}
+              onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+              minLength={12}
+              autoComplete="new-password"
+              className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition-all font-medium text-base"
               required
-            >
-              <option value="farmer">Farmer (Track prices & receive alerts)</option>
-              <option value="agent">Market Agent (Record & submit market prices)</option>
-              <option value="trader">Trader / Buyer</option>
-              <option value="admin">Administrator</option>
-            </select>
+            />
+            <p className="mt-1 text-xs text-gray-500">At least 12 characters</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Email (Optional)</label>
+            <input
+              type="email"
+              value={formData.email}
+              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition-all font-medium text-base"
+            />
           </div>
 
           {/* Location */}

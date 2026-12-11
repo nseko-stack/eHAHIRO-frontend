@@ -24,10 +24,8 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      const currentPath = window.location.pathname;
-      if (currentPath !== '/login' && currentPath !== '/register' && currentPath !== '/') {
-        window.location.href = '/login';
-      }
+      delete api.defaults.headers.Authorization;
+      if (window.location.pathname !== '/login') window.location.assign('/login');
     }
     return Promise.reject(error);
   }

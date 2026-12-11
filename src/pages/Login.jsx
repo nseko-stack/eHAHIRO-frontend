@@ -5,6 +5,7 @@ import { Phone, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
 
 export default function Login() {
   const [phone, setPhone] = useState('+250');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const { login } = useAuth();
@@ -23,11 +24,11 @@ export default function Login() {
     setLoading(true);
 
     try {
-      await login(cleanPhone);
+      await login(cleanPhone, password);
       navigate('/');
     } catch (err) {
       console.error('Login error:', err);
-      setError(err.response?.data?.error || err.response?.data?.message || 'Login failed. Please verify your phone number or register.');
+      setError('Invalid phone number or password');
     } finally {
       setLoading(false);
     }
@@ -40,6 +41,7 @@ export default function Login() {
           <div className="mx-auto h-20 w-20 bg-gradient-to-br from-emerald-100 to-green-100 rounded-3xl flex items-center justify-center mb-5 shadow-inner">
             <Phone className="h-10 w-10 text-emerald-600" />
           </div>
+
           <h2 className="text-3xl font-extrabold text-gray-900 mb-2">Welcome Back</h2>
           <p className="text-gray-600 text-sm">Enter your phone number to access live market prices</p>
         </div>
@@ -68,6 +70,18 @@ export default function Login() {
               />
             </div>
             <p className="mt-1.5 text-xs text-gray-500">e.g. +250 788 123 456 or 0788123456</p>
+          </div>
+
+          <div>
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Password</label>
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              className="w-full px-4 py-3.5 border-2 border-gray-200 rounded-2xl focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500 transition-all text-base font-medium"
+              required
+            />
           </div>
 
           <button
